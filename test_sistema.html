@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Busca - Teste</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 20px;
+            background: #f0f2f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #f8f9fa;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #218838;
+        }
+        .success {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .error {
+            color: #dc3545;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>✅ Sistema de Busca Inteligente</h1>
+        <p>Este é um arquivo de teste para verificar se o sistema pode ser aberto no navegador.</p>
+        
+        <div class="test-section">
+            <h3>Teste de Funcionalidade</h3>
+            <p>Clique nos botões abaixo para testar:</p>
+            <button onclick="testAlert()">Testar Alerta</button>
+            <button onclick="testConsole()">Testar Console</button>
+            <button onclick="testDOM()">Testar DOM</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>Status do Sistema</h3>
+            <p id="status">Sistema carregado com sucesso!</p>
+            <p id="fileTest">Teste de arquivo: <span class="success">OK</span></p>
+        </div>
+        
+        <div class="test-section">
+            <h3>Próximos Passos</h3>
+            <ol>
+                <li>Verificar se este arquivo abre no navegador</li>
+                <li>Testar funcionalidades básicas</li>
+                <li>Implementar sistema completo</li>
+            </ol>
+        </div>
+    </div>
+    
+    <script>
+        function testAlert() {
+            alert('✅ Sistema funcionando corretamente!\n\nEste é um teste de funcionalidade básica.');
+        }
+        
+        function testConsole() {
+            console.log('✅ Teste de console - Sistema operacional');
+            console.log('Data:', new Date().toLocaleString());
+            console.log('Navegador:', navigator.userAgent);
+        }
+        
+        function testDOM() {
+            const status = document.getElementById('status');
+            status.innerHTML = '✅ DOM testado com sucesso em ' + new Date().toLocaleTimeString();
+            status.style.color = '#28a745';
+        }
+        
+        // Inicialização
+        console.log('Sistema de Busca Inteligente - Teste inicializado');
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM carregado completamente');
+        });
+    </script>
+</body>
+</html>

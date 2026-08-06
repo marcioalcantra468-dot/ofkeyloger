@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IntelliSearch Pro | Busca Inteligente de Arquivos</title>
+    <meta name="description" content="Sistema profissional de busca local em arquivos de texto com processamento 100% offline">
+    <meta name="keywords" content="busca, arquivos, texto, local, offline, inteligente">
+    <meta name="author" content="IntelliSearch Pro">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23007bff%22>🔍</text></svg>">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Inicializando IntelliSearch Pro...</p>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <i class="fas fa-search"></i>
+                        <h1>IntelliSearch<span class="logo-highlight">Pro</span></h1>
+                    </div>
+                    <p class="tagline">Busca Inteligente • Processamento Local • 100% Offline</p>
+                </div>
+                
+                <div class="header-controls">
+                    <div class="theme-toggle">
+                        <button id="theme-toggle-btn" class="btn-icon" aria-label="Alternar tema">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="user-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-file"></i>
+                            <span id="file-count">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-search"></i>
+                            <span id="search-count">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Sidebar Navigation -->
+            <nav class="sidebar">
+                <div class="sidebar-nav">
+                    <button class="nav-btn active" data-panel="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </button>
+                    
+                    <button class="nav-btn" data-panel="search">
+                        <i class="fas fa-search"></i>
+                        <span>Busca Avançada</span>
+                    </button>
+                    
+                    <button class="nav-btn" data-panel="files">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Arquivos</span>
+                    </button>
+                    
+                    <button class="nav-btn" data-panel="history">
+                        <i class="fas fa-history"></i>
+                        <span>Histórico</span>
+                    </button>
+                    
+                    <button class="nav-btn" data-panel="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Configurações</span>
+                    </button>
+                    
+                    <button class="nav-btn" data-panel="help">
+                        <i class="fas fa-question-circle"></i>
+                        <span>Ajuda</span>
+                    </button>
+                </div>
+                
+                <div class="sidebar-footer">
+                    <div class="version-info">
+                        <i class="fas fa-code-branch"></i>
+                        <span>v2.0.0</span>
+                    </div>
+                    <div class="privacy-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>100% Local</span>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Content Panels -->
+            <div class="content-panels">
+                <!-- Dashboard Panel -->
+                <section class="panel active" id="dashboard-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+                        <p class="panel-subtitle">Visão geral do sistema e estatísticas</p>
+                    </div>
+                    
+                    <div class="panel-content">
+                        <!-- Quick Stats -->
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-database"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Arquivos Carregados</h3>
+                                    <div class="stat-value" id="dashboard-file-count">0</div>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-arrow-up"></i>
+                                        <span>Pronto para busca</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Buscas Realizadas</h3>
+                                    <div class="stat-value" id="dashboard-search-count">0</div>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-chart-line"></i>
+                                        <span>Atividade recente</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Total de Linhas</h3>
+                                    <div class="stat-value" id="dashboard-line-count">0</div>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-text-height"></i>
+                                        <span>Conteúdo indexado</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3>Performance</h3>
+                                    <div class="stat-value" id="dashboard-performance">0ms</div>
+                                    <div class="stat-trend">
+                                        <i class="fas fa-rocket"></i>
+                                        <span>Ultra rápido</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Quick Actions -->
+                        <div class="quick-actions">
+                            <h3><i class="fas fa-bolt"></i> Ações Rápidas</h3>
+                            <div class="actions-grid">
+                                <button class="action-btn" id="quick-import">
+                                    <i class="fas fa-file-import"></i>
+                                    <span>Importar Arquivos</span>
+                                </button>
+                                
+                                <button class="action-btn" id="quick-search">
+                                    <i class="fas fa-search"></i>
+                                    <span>Nova Busca</span>
+                                </button>
+                                
+                                <button class="action-btn" id="quick-history">
+                                    <i class="fas fa-history"></i>
+                                    <span>Ver Histórico</span>
+                                </button>
+                                
+                                <button class="action-btn" id="quick-settings">
+                                    <i class="fas fa-cog"></i>
+                                    <span>Configurações</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Activity -->
+                        <div class="recent-activity">
+                            <h3><i class="fas fa-clock"></i> Atividade Recente</h3>
+                            <div class="activity-list" id="activity-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-inbox"></i>
+                                    <p>Nenhuma atividade recente</p>
+                                    <small>Importe arquivos ou realize buscas para começar</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Search Panel -->
+                <section class="panel" id="search-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-search"></i> Busca Avançada</h2>
+                        <p class="panel-subtitle">Busca inteligente com múltiplas opções</p>
+                    </div>
+                    
+                    <div class="panel-content">
+                        <!-- Search Input -->
+                        <div class="search-input-container">
+                            <div class="search-input-wrapper">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="search-input" placeholder="Digite o termo de busca..." autocomplete="off">
+                                <div class="search-actions">
+                                    <button id="search-btn" class="btn btn-primary">
+                                        <i class="fas fa-search"></i> Buscar
+                                    </button>
+                                    <button id="clear-search-btn" class="btn btn-secondary">
+                                        <i class="fas fa-eraser"></i> Limpar
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Search Options -->
+                            <div class="search-options">
+                                <div class="options-grid">
+                                    <div class="option-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="case-sensitive" class="checkbox-input">
+                                            <span class="checkbox-custom"></span>
+                                            <span class="checkbox-text">Case-sensitive</span>
+                                        </label>
+                                        
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="exact-word" class="checkbox-input">
+                                            <span class="checkbox-custom"></span>
+                                            <span class="checkbox-text">Palavra exata</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="option-group">
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="use-regex" class="checkbox-input">
+                                            <span class="checkbox-custom"></span>
+                                            <span class="checkbox-text">Usar Regex</span>
+                                        </label>
+                                        
+                                        <label class="checkbox-label">
+                                            <input type="checkbox" id="search-in-words" checked class="checkbox-input">
+                                            <span class="checkbox-custom"></span>
+                                            <span class="checkbox-text">Buscar em palavras</span>
+                                        </label>
+                                    </div>
+                                    
+                                    <div class="option-group">
+                                        <label class="select-label">
+                                            <span>Escopo:</span>
+                                            <select id="search-scope" class="select-input">
+                                                <option value="all">Todos arquivos</option>
+                                                <option value="selected">Arquivos selecionados</option>
+                                            </select>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Search Results -->
+                        <div class="search-results">
+                            <div class="results-header">
+                                <h3>Resultados da Busca</h3>
+                                <div class="results-info">
+                                    <span id="results-count">0 resultados encontrados</span>
+                                    <div class="results-controls">
+                                        <button id="export-results-btn" class="btn btn-secondary" disabled>
+                                            <i class="fas fa-download"></i> Exportar
+                                        </button>
+                                        <div class="results-navigation">
+                                            <button id="prev-result-btn" class="btn-icon" disabled>
+                                                <i class="fas fa-chevron-left"></i>
+                                            </button>
+                                            <span id="current-result">0/0</span>
+                                            <button id="next-result-btn" class="btn-icon" disabled>
+                                                <i class="fas fa-chevron-right"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="results-container" id="results-container">
+                                <div class="empty-state">
+                                    <i class="fas fa-search"></i>
+                                    <h4>Nenhuma busca realizada</h4>
+                                    <p>Digite um termo de busca e clique em "Buscar" para começar</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Files Panel -->
+                <section class="panel" id="files-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-folder-open"></i> Gerenciador de Arquivos</h2>
+                        <p class="panel-subtitle">Gerencie e organize seus arquivos importados</p>
+                    </div>
+                    
+                    <div class="panel-content">
+                        <!-- Files Toolbar -->
+                        <div class="files-toolbar">
+                            <div class="toolbar-left">
+                                <button id="import-files-btn" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Importar Arquivos
+                                </button>
+                                <button id="import-folder-btn" class="btn btn-secondary">
+                                    <i class="fas fa-folder-plus"></i> Importar Pasta
+                                </button>
+                            </div>
+                            
+                            <div class="toolbar-right">
+                                <div class="search-files">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="filter-files-input" placeholder="Filtrar arquivos...">
+                                </div>
+                                
+                                <select id="sort-files-select" class="select-input">
+                                    <option value="name">Ordenar por Nome</option>
+                                    <option value="size">Ordenar por Tamanho</option>
+                                    <option value="date">Ordenar por Data</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Files List -->
+                        <div class="files-list-container">
+                            <div class="files-list-header">
+                                <div class="file-header-checkbox">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="select-all-files" class="checkbox-input">
+                                        <span class="checkbox-custom"></span>
+                                    </label>
+                                </div>
+                                <div class="file-header-name">Nome</div>
+                                <div class="file-header-size">Tamanho</div>
+                                <div class="file-header-lines">Linhas</div>
+                                <div class="file-header-actions">Ações</div>
+                            </div>
+                            
+                            <div class="files-list" id="files-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <h4>Nenhum arquivo importado</h4>
+                                    <p>Importe arquivos de texto para começar a usar o sistema</p>
+                                    <button id="import-files-empty-btn" class="btn btn-primary">
+                                        <i class="fas fa-file-import"></i> Importar Arquivos
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Files Info -->
+                        <div class="files-info">
+                            <div class="info-item">
+                                <i class="fas fa-layer-group"></i>
+                                <span id="total-files">0 arquivos</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-hdd"></i>
+                                <span id="total-size">0 KB</span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span id="selected-files">0 selecionados</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- History Panel -->
+                <section class="panel" id="history-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-history"></i> Histórico de Buscas</h2>
+                        <p class="panel-subtitle">Registro de todas as buscas realizadas</p>
+                    </div>
+                    
+                    <div class="panel-content">
+                        <div class="history-container" id="history-container">
+                            <div class="empty-state">
+                                <i class="fas fa-history"></i>
+                                <h4>Nenhuma busca no histórico</h4>
+                                <p>Realize buscas para ver seu histórico aqui</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Settings Panel -->
+                <section class="panel" id="settings-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-cog"></i> Configurações</h2>
+                        <p class="panel-subtitle">Personalize o sistema conforme suas necessidades</p>
+                    </div>
+                    
+                    <div class="panel-content">
+                        <div class="settings-sections">
+                            <!-- Search Settings -->
+                            <div class="settings-section">
+                                <h3><i class="fas fa-search"></i> Configurações de Busca</h3>
+                                
+                                <div class="setting-item">
+                                    <label for="results-per-page" class="setting-label">
+                                        <span>Resultados por página</span>
+                                        <small>Número máximo de resultados exibidos por vez</small>
+                                    </label>
+                                    <input type="number" id="results-per-page" min="10" max="1000" value="100" class="setting-input">
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label for="batch-size" class="setting-label">
+                                        <span>Tamanho do lote</span>
+                                        <small>Arquivos processados simultaneamente</small>
+                                    </label>
+                                    <input type="number" id="batch-size" min="5" max="100" value="20" class="setting-input">
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="auto-search" checked class="checkbox-input">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-text">Busca automática</span>
+                                        <small>Realiza busca automaticamente ao digitar</small>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Export Settings -->
+                            <div class="settings-section">
+                                <h3><i class="fas fa-file-export"></i> Configurações de Exportação</h3>
+                                
+                                <div class="setting-item">
+                                    <label for="export-format" class="setting-label">
+                                        <span>Formato padrão</span>
+                                        <small>Formato de exportação preferido</small>
+                                    </label>
+                                    <select id="export-format" class="setting-input">
+                                        <option value="txt">Texto (.txt)</option>
+                                        <option value="csv">CSV (.csv)</option>
+                                        <option value="json">JSON (.json)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="include-context" checked class="checkbox-input">
+                                        <span class="checkbox-custom"></span>
+                                        <span class="checkbox-text">Incluir contexto</span>
+                                        <small>Adiciona linhas de contexto aos resultados</small>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Data Management -->
+                            <div class="settings-section">
+                                <h3><i class="fas fa-database"></i> Gerenciamento de Dados</h3>
+                                
+                                <div class="setting-item">
+                                    <button id="export-data-btn" class="btn btn-secondary">
+                                        <i class="fas fa-download"></i> Exportar Dados
+                                    </button>
+                                    <button id="import-data-btn" class="btn btn-secondary">
+                                        <i class="fas fa-upload"></i> Importar Dados
+                                    </button>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <button id="clear-history-btn" class="btn btn-danger">
+                                        <i class="fas fa-trash"></i> Limpar Histórico
+                                    </button>
+                                    <button id="clear-files-btn" class="btn btn-danger">
+                                        <i class="fas fa-trash-alt"></i> Remover Todos Arquivos
+                                    </button>
+                                </div>
+                                
+                                <div class="setting-item">
+                                    <button id="reset-settings-btn" class="btn btn-warning">
+                                        <i class="fas fa-redo"></i> Redefinir Configurações
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Help Panel -->
+                <section class="panel" id="help-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-question-circle"></i> Ajuda e Suporte</h2>
+                        <p class="panel-subtitle">Documentação e recursos de suporte</p>
+                    </div>
+                    
+                    <div class="panel-content">
+                        <div class="help-sections">
+                            <!-- Getting Started -->
+                            <div class="help-section">
+                                <h3><i class="fas fa-play-circle"></i> Começando</h3>
+                                
+                                <div class="help-item">
+                                    <h4>1. Importar Arquivos</h4>
+                                    <p>Clique em "Importar Arquivos" ou arraste arquivos de texto para a área de importação.</p>
+                                    <ul>
+                                        <li>Formatos suportados: .txt, .log, .csv, .json, .xml, .html, .js, .css, .py, .java, .cpp, .c, .md, .sql</li>
+                                        <li>Sem limite de tamanho ou quantidade</li>
+                                        <li>Processamento 100% local</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="help-item">
+                                    <h4>2. Realizar Buscas</h4>
+                                    <p>Digite o termo de busca e utilize as opções avançadas para refinar os resultados.</p>
+                                    <ul>
+                                        <li>Case-sensitive: diferencia maiúsculas de minúsculas</li>
+                                        <li>Palavra exata: busca apenas palavras completas</li>
+                                        <li>Regex: busca com expressões regulares</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="help-item">
+                                    <h4>3. Gerenciar Resultados</h4>
+                                    <p>Navegue entre resultados, visualize arquivos completos ou exporte os dados.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Features -->
+                            <div class="help-section">
+                                <h3><i class="fas fa-star"></i> Funcionalidades Principais</h3>
+                                
+                                <div class="features-grid">
+                                    <div class="feature-card">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-bolt"></i>
+                                        </div>
+                                        <h4>Performance</h4>
+                                        <p>Processamento otimizado para grandes volumes de arquivos</p>
+                                    </div>
+                                    
+                                    <div class="feature-card">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-shield-alt"></i>
+                                        </div>
+                                        <h4>Privacidade</h4>
+                                        <p>100% processamento local, sem envio de dados</p>
+                                    </div>
+                                    
+                                    <div class="feature-card">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-mobile-alt"></i>
+                                        </div>
+                                        <h4>Responsivo</h4>
+                                        <p>Interface adaptável para desktop, tablet e mobile</p>
+                                    </div>
+                                    
+                                    <div class="feature-card">
+                                        <div class="feature-icon">
+                                            <i class="fas fa-cogs"></i>
+                                        </div>
+                                        <h4>Personalização</h4>
+                                        <p>Configurações avançadas para atender suas necessidades</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Tips -->
+                            <div class="help-section">
+                                <h3><i class="fas fa-lightbulb"></i> Dicas e Truques</h3>
+                                
+                                <div class="tips-list">
+                                    <div class="tip-item">
+                                        <h4>Atalhos de Teclado</h4>
+                                        <ul>
+                                            <li><kbd>Ctrl</kbd> + <kbd>F</kbd>: Focar na busca</li>
+                                            <li><kbd>Ctrl</kbd> + <kbd>Enter</kbd>: Realizar busca</li>
+                                            <li><kbd>Ctrl</kbd> + <kbd>E</kbd>: Exportar resultados</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="tip-item">
+                                        <h4>Busca Avançada</h4>
+                                        <ul>
+                                            <li>Use Regex para padrões complexos</li>
+                                            <li>Combine opções para resultados precisos</li>
+                                            <li>Filtre por arquivos selecionados</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <div class="footer-logo">
+                        <i class="fas fa-search"></i>
+                        <span>IntelliSearch<span class="logo-highlight">Pro</span></span>
+                    </div>
+                    <p class="footer-tagline">Sistema profissional de busca local</p>
+                </div>
+                
+                <div class="footer-center">
+                    <p class="footer-copyright">
+                        © 2024 IntelliSearch Pro. Todos os direitos reservados.
+                    </p>
+                    <p class="footer-version">
+                        Versão 2.0.0 • Processamento 100% Local
+                    </p>
+                </div>
+                
+                <div class="footer-right">
+                    <div class="footer-stats">
+                        <div class="footer-stat">
+                            <i class="fas fa-microchip"></i>
+                            <span id="footer-performance">0ms</span>
+                        </div>
+                        <div class="footer-stat">
+                            <i class="fas fa-memory"></i>
+                            <span id="footer-memory">0MB</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal-overlay" id="modal-overlay"></div>
+    
+    <!-- Import Modal -->
+    <div class="modal" id="import-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-file-import"></i> Importar Arquivos</h3>
+                <button class="modal-close" id="import-modal-close">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="import-options">
+                    <div class="import-option" id="import-files-option">
+                        <div class="option-icon">
+                            <i class="fas fa-file"></i>
+                        </div>
+                        <h4>Selecionar Arquivos</h4>
+                        <p>Selecione múltiplos arquivos de texto</p>
+                        <input type="file" id="file-input" multiple accept=".txt,.log,.csv,.json,.xml,.html,.js,.css,.py,.java,.cpp,.c,.md,.sql,.php,.rb,.go,.rs,.ts,.jsx,.tsx,.yml,.yaml,.ini,.cfg,.conf" style="display: none;">
+                    </div>
+                    
+                    <div class="import-option" id="import-folder-option">
+                        <div class="option-icon">
+                            <i class="fas fa-folder"></i>
+                        </div>
+                        <h4>Selecionar Pasta</h4>
+                        <p>Importe todos os arquivos de uma pasta</p>
+                    </div>
+                    
+                    <div class="import-option" id="import-drop-zone">
+                        <div class="option-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <h4>Arraste e Solte</h4>
+                        <p>Arraste arquivos ou pastas aqui</p>
+                    </div>
+                </div>
+                
+                <div class="import-progress" id="import-progress" style="display: none;">
+                    <div class="progress-header">
+                        <h4>Importando arquivos...</h4>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <div class="progress-info">
+                        <span id="progress-text">Processando 0 de 0 arquivos</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-footer">
+                <button id="cancel-import-btn" class="btn btn-secondary">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- File Viewer Modal -->
+    <div class="modal" id="file-viewer-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="file-viewer-title"><i class="fas fa-file-alt"></i> Visualizador de Arquivo</h3>
+                <button class="modal-close" id="file-viewer-close">&times;</button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="file-viewer-toolbar">
+                    <div class="toolbar-left">
+                        <button id="copy-file-content-btn" class="btn btn-secondary">
+                            <i class="fas fa-copy"></i> Copiar
+                        </button>
+                        <button id="download-file-btn" class="btn btn-secondary">
+                            <i class="fas fa-download"></i> Download
+                        </button>
+                    </div>
+                    
+                    <div class="toolbar-right">
+                        <div class="file-info-display">
+                            <span id="file-info-lines">0 linhas</span>
+                            <span id="file-info-size">0 KB</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="file-viewer-content">
+                    <div class="line-numbers" id="line-numbers"></div>
+                    <pre class="file-content" id="file-content"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div class="notification-container" id="notification-container"></div>
+
+    <!-- JavaScript -->
+    <script src="js/app.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/file-manager.js"></script>
+    <script src="js/ui.js"></script>
+    
+    <!-- Initialize App -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize the application
+            if (typeof window.IntelliSearchApp !== 'undefined') {
+                window.app = new window.IntelliSearchApp();
+                console.log('IntelliSearch Pro inicializado com sucesso!');
+            } else {
+                console.error('Erro: IntelliSearchApp não encontrado');
+            }
+        });
+    </script>
+</body>
+</html>
